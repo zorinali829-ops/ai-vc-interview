@@ -6,7 +6,7 @@ import { INTERVIEW_CONFIG } from "@/config/interview";
 interface SpeechRecognitionHook {
   isListening: boolean;
   interimText: string;
-  finalText: string;
+  accumulatedText: string;
   start: () => void;
   stop: () => void;
   isSupported: boolean;
@@ -16,6 +16,7 @@ interface SpeechRecognitionHook {
 export function useSpeechRecognition(onSpeechFinal: (text: string) => void): SpeechRecognitionHook {
   const [isListening, setIsListening] = useState(false);
   const [interimText, setInterimText] = useState("");
+  const [accumulatedText, setAccumulatedText] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const recognitionRef = useRef<any>(null);
@@ -47,6 +48,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
         const text = event.results[i][0].transcript;
         if (event.results[i].isFinal) {
           finalBuffer.current += " " + text;
+          setAccumulatedText(finalBuffer.current.trim());
         } else {
           interim += text;
         }
@@ -58,15 +60,17 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
 
       silenceTimer.current = setTimeout(() => {
         const cleaned = finalBuffer.current.trim();
-        if (cleaned.split(/\s+/).length >= INTERVIEW_CONFIG.MIN_WORDS_FOR_ANSWER) {
+        const wordCount = cleaned.split(/\s+/).filter(w => w.length > 0).length;
+        if (wordCount >= INTERVIEW_CONFIG.MIN_WORDS_FOR_ANSWER) {
           finalBuffer.current = "";
+          setAccumulatedText("");
           onSpeechFinalRef.current(cleaned);
         }
       }, INTERVIEW_CONFIG.SILENCE_TIMEOUT_MS);
     };
 
     recognition.onerror = (event: any) => {
-      if (event.error === "no-speech") return; // ignore
+      if (event.error === "no-speech") return;
       if (event.error === "aborted") return;
       setError(event.error || "Speech recognition error");
     };
@@ -95,6 +99,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
     if (!recognitionRef.current) return;
     setError(null);
     finalBuffer.current = "";
+    setAccumulatedText("");
     try {
       recognitionRef.current.start();
       setIsListening(true);
@@ -112,5 +117,5 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
     setInterimText("");
   }, []);
 
-  return { isListening, interimText, finalText: "", start, stop, isSupported, error };
+  return { isListening, interimText, accumulatedText, start, stop, isSupported, error };
 }

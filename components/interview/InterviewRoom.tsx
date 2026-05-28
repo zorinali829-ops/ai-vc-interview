@@ -47,24 +47,6 @@ export default function InterviewRoom() {
 
   const { sendMessage, isLoading, error: aiError, retry } = useAIChat(aiConfig, startupDetails, persona);
 
-  const handleTextSubmit = useCallback((text: string) => {
-    if (!text.trim() || isLoading) return;
-    addTranscriptItem("user", text.trim());
-    setTextInput("");
-    incrementExchange();
-    generateAIResponse(text.trim());
-  }, [isLoading, addTranscriptItem, incrementExchange]);
-
-  const handleSpeechFinal = useCallback((text: string) => {
-    addTranscriptItem("user", text);
-    incrementExchange();
-    generateAIResponse(text);
-  }, [addTranscriptItem, incrementExchange]);
-
-  const speech = useSpeechRecognition(handleSpeechFinal);
-  const useTextFallback = !speech.isSupported;
-
-  // AI response handler - uses ref to avoid stale closure on transcript
   const generateAIResponse = useCallback(async (userText: string) => {
     if (!startupDetails || !persona || !aiConfig) return;
 
@@ -94,6 +76,23 @@ export default function InterviewRoom() {
       setIsNewQuestion(true);
     }
   }, [startupDetails, persona, aiConfig, sendMessage, addTranscriptItem, transition, setError]);
+
+  const handleTextSubmit = useCallback((text: string) => {
+    if (!text.trim() || isLoading) return;
+    addTranscriptItem("user", text.trim());
+    setTextInput("");
+    incrementExchange();
+    generateAIResponse(text.trim());
+  }, [isLoading, addTranscriptItem, incrementExchange, generateAIResponse]);
+
+  const handleSpeechFinal = useCallback((text: string) => {
+    addTranscriptItem("user", text);
+    incrementExchange();
+    generateAIResponse(text);
+  }, [addTranscriptItem, incrementExchange, generateAIResponse]);
+
+  const speech = useSpeechRecognition(handleSpeechFinal);
+  const useTextFallback = !speech.isSupported;
 
   // Opening flow
   useEffect(() => {
@@ -224,7 +223,7 @@ export default function InterviewRoom() {
       )}
 
       {!useTextFallback && (
-        <ListeningIndicator interimText={speech.interimText} isListening={speech.isListening} />
+        <ListeningIndicator interimText={speech.interimText} accumulatedText={speech.accumulatedText} isListening={speech.isListening} />
       )}
 
       {phase === "in-progress" && (

@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 
 interface Props {
   interimText: string;
+  accumulatedText: string;
   isListening: boolean;
 }
 
-export default function ListeningIndicator({ interimText, isListening }: Props) {
+export default function ListeningIndicator({ interimText, accumulatedText, isListening }: Props) {
   if (!isListening) {
     return (
       <div className="text-center text-white/30 text-sm py-2">
@@ -15,6 +16,8 @@ export default function ListeningIndicator({ interimText, isListening }: Props) 
       </div>
     );
   }
+
+  const displayText = accumulatedText + (interimText ? " " + interimText : "");
 
   return (
     <div className="flex flex-col items-center gap-2 py-2">
@@ -26,13 +29,14 @@ export default function ListeningIndicator({ interimText, isListening }: Props) 
         />
         <span className="text-xs text-white/40 uppercase tracking-wider">Listening</span>
       </div>
-      {interimText && (
+      {displayText && (
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="text-white/50 text-sm max-w-lg text-center italic"
+          key={displayText}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-white/80 text-sm max-w-lg text-center px-4 py-2 bg-white/5 rounded-xl border border-white/10"
         >
-          {interimText}
+          {displayText}
         </motion.p>
       )}
     </div>
