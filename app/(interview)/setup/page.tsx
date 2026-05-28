@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import SetupWizard from "@/components/setup/SetupWizard";
 import AppShell from "@/components/layout/AppShell";
 import { useInterview } from "@/hooks/useInterview";
 import { validateStartupDetails, validateAIConfig } from "@/lib/validation";
-import type { StartupDetails, AIConfig, PersonaId, ProviderId } from "@/types";
+import type { StartupDetails, AIConfig, PersonaId } from "@/types";
 
 export default function SetupPage() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function SetupPage() {
   const [persona, setPersona] = useState<PersonaId>("yc");
   const [startupError, setStartupError] = useState<string | null>(null);
 
-  const handleStart = () => {
+  const handleStart = useCallback(() => {
     const err = validateStartupDetails(details) || validateAIConfig(aiConfig);
     if (err) {
       setStartupError(err);
@@ -37,7 +37,7 @@ export default function SetupPage() {
     }
     startInterview(details, persona, aiConfig);
     router.push("/room");
-  };
+  }, [details, persona, aiConfig, startInterview, router]);
 
   return (
     <AppShell>

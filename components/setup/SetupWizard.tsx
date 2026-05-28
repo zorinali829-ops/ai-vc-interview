@@ -4,7 +4,6 @@ import StartupDetailsForm from "./StartupDetailsForm";
 import AIConfigForm from "./AIConfigForm";
 import PersonaSelector from "./PersonaSelector";
 import StartButton from "./StartButton";
-import { validateStartupDetails, validateAIConfig } from "@/lib/validation";
 import type { StartupDetails, AIConfig as AIConfigType, PersonaId } from "@/types";
 
 interface Props {
@@ -19,12 +18,8 @@ interface Props {
 }
 
 export default function SetupWizard({ details, setDetails, aiConfig, setAIConfig, persona, setPersona, onStart, error }: Props) {
-  const validationError = validateStartupDetails(details) || validateAIConfig(aiConfig);
-
-  const handleStart = () => {
-    if (validationError) return;
-    onStart();
-  };
+  const isValid = details.name.trim() && details.industry.trim() && details.description.trim().length >= 10
+    && aiConfig.apiKey.trim() && aiConfig.model.trim() && aiConfig.baseUrl.trim();
 
   return (
     <div className="min-h-screen bg-black text-white flex items-center justify-center p-8">
@@ -55,7 +50,7 @@ export default function SetupWizard({ details, setDetails, aiConfig, setAIConfig
             </div>
           )}
 
-          <StartButton disabled={!!validationError} onClick={handleStart} />
+          <StartButton disabled={!isValid} onClick={onStart} />
         </div>
       </div>
     </div>

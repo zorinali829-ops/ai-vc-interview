@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, memo } from "react";
 import { ChevronDown } from "lucide-react";
 import type { AIConfig, ProviderId } from "@/types";
 import { PROVIDERS, getProvider } from "@/config/providers";
@@ -10,7 +10,7 @@ interface Props {
   onChange: (config: AIConfig) => void;
 }
 
-export default function AIConfigForm({ config, onChange }: Props) {
+const AIConfigForm = memo(function AIConfigForm({ config, onChange }: Props) {
   const [showDropdown, setShowDropdown] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
@@ -145,4 +145,6 @@ export default function AIConfigForm({ config, onChange }: Props) {
       )}
     </div>
   );
-}
+});
+
+export default AIConfigForm;

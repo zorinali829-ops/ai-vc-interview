@@ -1,12 +1,14 @@
 "use client";
 
+import { memo } from "react";
+
 interface Props {
   details: { name: string; description: string; traction: string; industry: string };
   onChange: (details: Props["details"]) => void;
   error?: string | null;
 }
 
-export default function StartupDetailsForm({ details, onChange, error }: Props) {
+const StartupDetailsForm = memo(function StartupDetailsForm({ details, onChange, error }: Props) {
   const update = (field: string, value: string) => onChange({ ...details, [field]: value });
 
   return (
@@ -44,4 +46,6 @@ export default function StartupDetailsForm({ details, onChange, error }: Props) 
       {error && <p className="text-red-400 text-sm">{error}</p>}
     </div>
   );
-}
+});
+
+export default StartupDetailsForm;

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useCallback, useState, useEffect, useRef } from "react";
+import { createContext, useContext, useCallback, useMemo, useState, useEffect, useRef } from "react";
 import { INTERVIEW_CONFIG } from "@/config/interview";
 import type {
   InterviewState,
@@ -160,7 +160,7 @@ export function InterviewProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <InterviewContext.Provider
-      value={{
+      value={useMemo(() => ({
         phase: state.phase,
         transcript: state.transcript,
         startupDetails: state.startupDetails,
@@ -177,7 +177,12 @@ export function InterviewProvider({ children }: { children: React.ReactNode }) {
         incrementExchange,
         setReport,
         resetInterview,
-      }}
+      }), [
+        state.phase, state.transcript, state.startupDetails, state.persona,
+        state.aiConfig, state.report, state.exchangeCount, state.error,
+        transition, setError, startInterview, endInterview,
+        addTranscriptItem, incrementExchange, setReport, resetInterview,
+      ])}
     >
       {children}
     </InterviewContext.Provider>
