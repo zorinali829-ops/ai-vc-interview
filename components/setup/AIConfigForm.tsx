@@ -29,11 +29,11 @@ const AIConfigForm = memo(function AIConfigForm({ config, onChange }: Props) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold text-white/80">AI Configuration</h2>
+      <h2 className="text-lg font-semibold text-white/80">AI 配置</h2>
 
       {/* Provider selector */}
       <div>
-        <div className="text-sm text-white/50 mb-2">AI Provider</div>
+        <div className="text-sm text-white/50 mb-2">AI 供应商</div>
         <div className="relative">
           <button
             type="button"
@@ -57,7 +57,7 @@ const AIConfigForm = memo(function AIConfigForm({ config, onChange }: Props) {
                 >
                   <div className="font-medium">{p.name}</div>
                   <div className="text-xs text-white/30 mt-0.5">
-                    {p.isOpenAICompat ? "OpenAI Compatible" : p.id === "gemini" ? "Gemini API" : "Anthropic Messages API"}
+                    {p.isOpenAICompat ? "OpenAI 兼容" : p.id === "gemini" ? "Gemini API" : "Anthropic Messages API"}
                   </div>
                 </button>
               ))}
@@ -68,7 +68,7 @@ const AIConfigForm = memo(function AIConfigForm({ config, onChange }: Props) {
 
       {/* API Key (shown for all providers — user enters their own key) */}
       <div>
-        <div className="text-sm text-white/50 mb-2">API Key</div>
+        <div className="text-sm text-white/50 mb-2">API 密钥</div>
         <input
           type="password"
           value={config.apiKey}
@@ -80,7 +80,7 @@ const AIConfigForm = memo(function AIConfigForm({ config, onChange }: Props) {
 
       {/* Endpoint */}
       <div>
-        <div className="text-sm text-white/50 mb-2">Endpoint</div>
+        <div className="text-sm text-white/50 mb-2">接口地址</div>
         <input
           value={config.baseUrl}
           onChange={(e) => onChange({ ...config, baseUrl: e.target.value })}

@@ -16,12 +16,12 @@ export default function ReportPage() {
       <AppShell>
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center space-y-4">
-            <p className="text-white/50">No report found.</p>
+            <p className="text-white/50">未找到报告。</p>
             <button
               onClick={() => router.replace("/setup")}
               className="px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 font-medium transition"
             >
-              Start an Interview
+              开始面试
             </button>
           </div>
         </div>

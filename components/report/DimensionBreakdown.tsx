@@ -17,7 +17,7 @@ function getBarColor(score: number) {
 export default function DimensionBreakdown({ dimensions }: Props) {
   return (
     <div className="space-y-4">
-      <h3 className="text-lg font-semibold text-white/80">Dimension Breakdown</h3>
+      <h3 className="text-lg font-semibold text-white/80">维度评分</h3>
       <div className="grid gap-3">
         {dimensions.map((dim, i) => (
           <motion.div
@@ -30,7 +30,7 @@ export default function DimensionBreakdown({ dimensions }: Props) {
             <div className="flex items-center justify-between mb-2">
               <div>
                 <span className="text-sm font-medium">{dim.name}</span>
-                <span className="text-xs text-white/30 ml-2">(weight: {Math.round(dim.weight * 100)}%)</span>
+                <span className="text-xs text-white/30 ml-2">(权重: {Math.round(dim.weight * 100)}%)</span>
               </div>
               <span className="text-sm font-bold">{dim.score}/100</span>
             </div>

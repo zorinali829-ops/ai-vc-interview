@@ -27,7 +27,7 @@ export default function SetupWizard({ details, setDetails, aiConfig, setAIConfig
         <div className="space-y-6">
           <div>
             <h1 className="text-6xl font-bold">VentureAI</h1>
-            <p className="text-white/50 mt-4 text-lg">AI fundraising interview simulator</p>
+            <p className="text-white/50 mt-4 text-lg">AI 融资面试模拟器</p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-6">

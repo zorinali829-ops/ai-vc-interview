@@ -21,8 +21,8 @@ export default function FeedbackReport({ report, transcript, onNewInterview }: P
         animate={{ opacity: 1, y: 0 }}
         className="text-center mb-8"
       >
-        <h1 className="text-4xl font-bold">Interview Report</h1>
-        <p className="text-white/40 mt-2">AI-powered fundraising feedback</p>
+        <h1 className="text-4xl font-bold">面试报告</h1>
+        <p className="text-white/40 mt-2">AI 驱动的融资面试反馈</p>
       </motion.div>
 
       <div className="flex justify-center mb-10">
@@ -39,7 +39,7 @@ export default function FeedbackReport({ report, transcript, onNewInterview }: P
       >
         <div className="grid md:grid-cols-2 gap-4">
           <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h4 className="text-sm font-semibold text-green-400 mb-2">Strengths</h4>
+            <h4 className="text-sm font-semibold text-green-400 mb-2">优势</h4>
             <ul className="space-y-1.5">
               {report.strengths.map((s, i) => (
                 <li key={i} className="text-sm text-white/60 flex gap-2">
@@ -47,13 +47,13 @@ export default function FeedbackReport({ report, transcript, onNewInterview }: P
                 </li>
               ))}
               {report.strengths.length === 0 && (
-                <li className="text-sm text-white/30">No specific strengths identified.</li>
+                <li className="text-sm text-white/30">未识别出明确的优势。</li>
               )}
             </ul>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h4 className="text-sm font-semibold text-red-400 mb-2">Areas to Improve</h4>
+            <h4 className="text-sm font-semibold text-red-400 mb-2">待改进</h4>
             <ul className="space-y-1.5">
               {report.weaknesses.map((w, i) => (
                 <li key={i} className="text-sm text-white/60 flex gap-2">
@@ -61,19 +61,19 @@ export default function FeedbackReport({ report, transcript, onNewInterview }: P
                 </li>
               ))}
               {report.weaknesses.length === 0 && (
-                <li className="text-sm text-white/30">No specific weaknesses identified.</li>
+                <li className="text-sm text-white/30">未识别出明确的待改进点。</li>
               )}
             </ul>
           </div>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-xl p-5">
-          <h4 className="text-sm font-semibold text-white/60 mb-2">Summary</h4>
+          <h4 className="text-sm font-semibold text-white/60 mb-2">总结</h4>
           <p className="text-sm text-white/70 leading-relaxed">{report.summary}</p>
         </div>
 
         <div className="bg-teal-500/5 border border-teal-500/20 rounded-xl p-5">
-          <h4 className="text-sm font-semibold text-teal-400 mb-2">Investment Verdict</h4>
+          <h4 className="text-sm font-semibold text-teal-400 mb-2">投资判断</h4>
           <p className="text-sm text-white/70 leading-relaxed italic">&ldquo;{report.recommendation}&rdquo;</p>
         </div>
 

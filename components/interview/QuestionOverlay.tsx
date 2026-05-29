@@ -16,7 +16,7 @@ export default function QuestionOverlay({ question, isNew }: Props) {
         animate={{ opacity: 1, y: 0 }}
         className="text-center py-6"
       >
-        <div className="text-xs text-white/40 mb-2 uppercase tracking-widest">Investor asks</div>
+        <div className="text-xs text-white/40 mb-2 uppercase tracking-widest">投资人提问</div>
         <p className="text-2xl md:text-3xl font-bold max-w-2xl mx-auto leading-relaxed">
           {question}
         </p>

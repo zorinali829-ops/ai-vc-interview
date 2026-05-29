@@ -25,7 +25,7 @@ export default function InterviewControls({ isListening, onToggleMic, onEndInter
       <button
         onClick={onEndInterview}
         className="w-14 h-14 rounded-full bg-white/10 hover:bg-red-500/80 flex items-center justify-center transition-all"
-        title="End interview"
+        title="结束面试"
       >
         <PhoneOff className="w-5 h-5" />
       </button>

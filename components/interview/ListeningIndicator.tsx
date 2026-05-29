@@ -12,7 +12,7 @@ export default function ListeningIndicator({ interimText, accumulatedText, isLis
   if (!isListening) {
     return (
       <div className="text-center text-white/30 text-sm py-2">
-        Microphone off
+        麦克风已关闭
       </div>
     );
   }
@@ -27,7 +27,7 @@ export default function ListeningIndicator({ interimText, accumulatedText, isLis
           transition={{ repeat: Infinity, duration: 1.5 }}
           className="w-3 h-3 rounded-full bg-red-500"
         />
-        <span className="text-xs text-white/40 uppercase tracking-wider">Listening</span>
+        <span className="text-xs text-white/40 uppercase tracking-wider">正在聆听</span>
       </div>
       {displayText && (
         <motion.p

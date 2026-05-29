@@ -14,14 +14,14 @@ export default function ActionButton({ onNewInterview }: Props) {
         className="flex-1 py-4 rounded-2xl bg-teal-500 hover:bg-teal-400 font-semibold flex items-center justify-center gap-2 transition"
       >
         <RotateCcw className="w-4 h-4" />
-        New Interview
+        新的面试
       </button>
       <button
         onClick={() => {
           // Placeholder for share functionality
         }}
         className="py-4 px-6 rounded-2xl bg-white/10 hover:bg-white/20 flex items-center justify-center gap-2 transition text-sm"
-        title="Share results"
+        title="分享结果"
       >
         <Share2 className="w-4 h-4" />
       </button>

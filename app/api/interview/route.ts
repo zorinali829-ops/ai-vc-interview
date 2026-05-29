@@ -64,8 +64,8 @@ export async function POST(req: NextRequest) {
           .join("\n");
 
         const chatMessages: ChatMessage[] = [
-          { role: "system", content: `${personaDef.systemPrompt}\n\nIf the conversation has reached a natural conclusion (10+ exchanges) or the founder seems done, end your response with [END_INTERVIEW]. Otherwise, ask ONE sharp follow-up question. Keep questions under 20 words.` },
-          { role: "user", content: `${contextBlock}\n\nConversation so far:\n${conversation}\n\nAsk your next question (or end with [END_INTERVIEW] if appropriate).` },
+          { role: "system", content: `${personaDef.systemPrompt}\n\n如果对话已经达到自然结束点（10轮以上）或创始人似乎已经回答完毕，在回复末尾加上 [END_INTERVIEW]。否则，只问一个犀利的追问问题。` },
+          { role: "user", content: `${contextBlock}\n\n对话记录:\n${conversation}\n\n问你的下一个问题（如果合适的话，用 [END_INTERVIEW] 结束）。` },
         ];
         const content = await callAIWithTimeout({
           provider, baseUrl, apiKey, model, messages: chatMessages, headers,
@@ -79,15 +79,15 @@ export async function POST(req: NextRequest) {
           .join("\n");
 
         const dimensionList = SCORING_DIMENSIONS.map(
-          (d) => `"${d.id}" (${d.name}, weight: ${d.weight})`
+          (d) => `"${d.id}" (${d.name}, 权重: ${d.weight})`
         ).join(", ");
 
         const scoringMessages: ChatMessage[] = [
           {
             role: "system",
-            content: `${personaDef.scoringPrompt}\n\nYou must output a valid JSON object that strictly matches this schema:\n{\n  "overallScore": number (0-100),\n  "overallVerdict": string ("Outstanding" | "Strong" | "Promising" | "Needs Work" | "Not Ready"),\n  "dimensions": [\n    { "id": string, "name": string, "score": number (0-100), "weight": number, "feedback": string }\n  ],\n  "strengths": string[] (2-4 items),\n  "weaknesses": string[] (2-4 items),\n  "summary": string (1-2 paragraphs),\n  "recommendation": string (would you invest? VC voice)\n}\n\nRequired dimensions: ${dimensionList}\n\nOutput ONLY the JSON object, no markdown, no code fences, no extra text.`,
+            content: `${personaDef.scoringPrompt}\n\n你必须输出一个严格匹配以下 schema 的合法 JSON 对象:\n{\n  "overallScore": number (0-100),\n  "overallVerdict": string ("优秀" | "强" | "有潜力" | "需要努力" | "尚未准备好"),\n  "dimensions": [\n    { "id": string, "name": string, "score": number (0-100), "weight": number, "feedback": string }\n  ],\n  "strengths": string[] (2-4 项),\n  "weaknesses": string[] (2-4 项),\n  "summary": string (1-2 段),\n  "recommendation": string (你会投资吗? 用投资人语气)\n}\n\n需要的维度: ${dimensionList}\n\n只输出 JSON 对象，不要 markdown，不要代码块，不要额外文字。`,
           },
-          { role: "user", content: `Evaluate this fundraising interview:\n\n${contextBlock}\n\nFull transcript:\n${transcript}` },
+          { role: "user", content: `评估这场融资面试:\n\n${contextBlock}\n\n完整对话记录:\n${transcript}` },
         ];
 
         const content = await callAIWithTimeout({

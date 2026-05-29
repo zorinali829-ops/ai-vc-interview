@@ -22,7 +22,7 @@ export default function TranscriptPanel({ items }: Props) {
   return (
     <div className="mt-6 border border-white/10 rounded-2xl bg-white/5 overflow-hidden">
       <div className="px-4 py-2 border-b border-white/5 text-xs text-white/30 uppercase tracking-wider">
-        Transcript
+        对话记录
       </div>
       <div ref={scrollRef} className="max-h-64 overflow-y-auto p-4 space-y-3">
         <AnimatePresence initial={false}>
@@ -38,7 +38,7 @@ export default function TranscriptPanel({ items }: Props) {
                 item.speaker === "user" ? "text-indigo-400" :
                 "text-white/30"
               }`}>
-                {item.speaker === "ai" ? "VC" : item.speaker === "user" ? "You" : ""}
+                {item.speaker === "ai" ? "投资人" : item.speaker === "user" ? "你" : ""}
               </span>
               <p className="text-white/70">{item.text}</p>
             </motion.div>

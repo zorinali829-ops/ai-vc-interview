@@ -123,7 +123,7 @@ export default function InterviewRoom() {
     (async () => {
       const closing = await sendMessage("chat", [
         ...transcriptRef.current,
-        { speaker: "system" as const, text: "End the interview now. Give a brief closing remark and thank the founder.", time: Date.now() },
+        { speaker: "system" as const, text: "现在结束面试。给创始人一个简短的结束语并感谢。", time: Date.now() },
       ]);
       if (closing?.content) {
         addTranscriptItem("ai", closing.content);
@@ -209,7 +209,7 @@ export default function InterviewRoom() {
             onKeyDown={(e) => {
               if (e.key === "Enter" && textInput.trim()) handleTextSubmit(textInput);
             }}
-            placeholder="Type your answer..."
+            placeholder="输入你的回答..."
             className="flex-1 bg-black border border-white/10 rounded-xl p-4 text-white placeholder:text-white/30 focus:border-teal-500/50 focus:outline-none transition"
           />
           <button

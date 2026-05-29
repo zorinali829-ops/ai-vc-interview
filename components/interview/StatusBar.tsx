@@ -3,13 +3,13 @@
 import type { InterviewPhase } from "@/types";
 
 const LABELS: Record<InterviewPhase, string> = {
-  idle: "Setting up",
-  opening: "Connecting...",
-  "in-progress": "Live",
-  ending: "Wrapping up...",
-  scoring: "Generating report...",
-  completed: "Completed",
-  error: "Error",
+  idle: "准备中",
+  opening: "连接中...",
+  "in-progress": "进行中",
+  ending: "收尾中...",
+  scoring: "生成报告中...",
+  completed: "已完成",
+  error: "错误",
 };
 
 const COLORS: Record<InterviewPhase, string> = {

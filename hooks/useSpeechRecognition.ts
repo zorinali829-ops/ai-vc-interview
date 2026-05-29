@@ -39,7 +39,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
     const recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = true;
-    recognition.lang = "en-US";
+    recognition.lang = "zh-CN";
 
     recognition.onresult = (event: any) => {
       let interim = "";
