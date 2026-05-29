@@ -13,6 +13,12 @@ interface SpeechRecognitionHook {
   error: string | null;
 }
 
+function countWords(text: string): number {
+  // Chinese: count characters (excluding punctuation and spaces)
+  const chineseChars = text.replace(/[\s，。！？、；：""（）【】…—\-,.!?;:()\[\]]/g, "");
+  return chineseChars.length;
+}
+
 export function useSpeechRecognition(onSpeechFinal: (text: string) => void): SpeechRecognitionHook {
   const [isListening, setIsListening] = useState(false);
   const [interimText, setInterimText] = useState("");
@@ -22,6 +28,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
   const recognitionRef = useRef<any>(null);
   const finalBuffer = useRef("");
   const silenceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const restartTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onSpeechFinalRef = useRef(onSpeechFinal);
   onSpeechFinalRef.current = onSpeechFinal;
   const isListeningRef = useRef(false);
@@ -47,7 +54,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const text = event.results[i][0].transcript;
         if (event.results[i].isFinal) {
-          finalBuffer.current += " " + text;
+          finalBuffer.current += text;
           setAccumulatedText(finalBuffer.current.trim());
         } else {
           interim += text;
@@ -60,10 +67,11 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
 
       silenceTimer.current = setTimeout(() => {
         const cleaned = finalBuffer.current.trim();
-        const wordCount = cleaned.split(/\s+/).filter(w => w.length > 0).length;
-        if (wordCount >= INTERVIEW_CONFIG.MIN_WORDS_FOR_ANSWER) {
+        const charCount = countWords(cleaned);
+        if (charCount >= INTERVIEW_CONFIG.MIN_WORDS_FOR_ANSWER) {
           finalBuffer.current = "";
           setAccumulatedText("");
+          setInterimText("");
           onSpeechFinalRef.current(cleaned);
         }
       }, INTERVIEW_CONFIG.SILENCE_TIMEOUT_MS);
@@ -77,11 +85,15 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
 
     recognition.onend = () => {
       if (isListeningRef.current) {
-        try {
-          recognition.start();
-        } catch {
-          // already started, ignore
-        }
+        // Debounce restart to avoid rapid start/stop cycles
+        if (restartTimer.current) clearTimeout(restartTimer.current);
+        restartTimer.current = setTimeout(() => {
+          try {
+            recognition.start();
+          } catch {
+            // Already started
+          }
+        }, 300);
       }
     };
 
@@ -92,6 +104,7 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
         recognition.stop();
       } catch {}
       if (silenceTimer.current) clearTimeout(silenceTimer.current);
+      if (restartTimer.current) clearTimeout(restartTimer.current);
     };
   }, [isSupported]);
 
@@ -100,21 +113,24 @@ export function useSpeechRecognition(onSpeechFinal: (text: string) => void): Spe
     setError(null);
     finalBuffer.current = "";
     setAccumulatedText("");
+    setInterimText("");
+    setIsListening(true);
+    isListeningRef.current = true;
     try {
       recognitionRef.current.start();
-      setIsListening(true);
-      isListeningRef.current = true;
     } catch {
-      setIsListening(true);
-      isListeningRef.current = true;
+      // May already be running — harmless
     }
   }, []);
 
   const stop = useCallback(() => {
-    recognitionRef.current?.stop();
-    setIsListening(false);
     isListeningRef.current = false;
+    setIsListening(false);
     setInterimText("");
+    if (restartTimer.current) clearTimeout(restartTimer.current);
+    try {
+      recognitionRef.current?.stop();
+    } catch {}
   }, []);
 
   return { isListening, interimText, accumulatedText, start, stop, isSupported, error };
